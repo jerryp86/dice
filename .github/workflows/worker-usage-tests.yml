@@ -1,0 +1,27 @@
+name: Worker usage monitoring tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/src/index.js"
+      - "tests/**"
+      - ".github/workflows/worker-usage-tests.yml"
+  pull_request:
+    paths:
+      - "worker/src/index.js"
+      - "tests/**"
+      - ".github/workflows/worker-usage-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run usage monitoring tests
+        run: node --experimental-default-type=module --test tests/usage.test.mjs
